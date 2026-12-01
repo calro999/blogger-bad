@@ -241,7 +241,7 @@ def extract_image_url(item):
         elif raw_url.startswith("http://"):
             raw_url = "https://" + raw_url[7:]
         if "_ex=" in raw_url:
-            raw_url = re.sub(r'_ex=[0-9]+x[0-9]+', '_ex=500x500', raw_url)
+            raw_url = re.sub(r'_ex=[0-9]+x[0-9]+', '_ex=800x800', raw_url)
     return raw_url
 
 def sanitize_llm_output(content, valid_affiliate_url):
@@ -253,7 +253,7 @@ def sanitize_llm_output(content, valid_affiliate_url):
         found_url = match.group(0)
         # 楽天画像ドメインや画像拡張子はアフィリエイトURLに書き換えない（画像の破損防止）
         if any(dom in found_url for dom in ["thumbnail.image.rakuten.co.jp", "image.rakuten.co.jp", "tshop.r10s.jp"]):
-            return found_url
+            return re.sub(r"_ex=[0-9]+x[0-9]+", "_ex=800x800", found_url)
         if any(found_url.lower().endswith(ext) for ext in [".jpg", ".jpeg", ".png", ".webp", ".gif"]):
             return found_url
         if "room.rakuten.co.jp" in found_url or "hb.afl.rakuten.co.jp" in found_url or ("rakuten.co.jp" in found_url and "affiliateId" in found_url):
