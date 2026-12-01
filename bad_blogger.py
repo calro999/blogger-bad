@@ -316,16 +316,21 @@ def fetch_rakuten_item():
     search_queue = candidate_kws + fallback_kws
 
     url = "https://openapi.rakuten.co.jp/ichibams/api/IchibaItem/Search/20260401"
+    sort_options = ["standard", "-updateTimestamp", "-reviewCount", "+itemPrice", "-itemPrice"]
 
-    # キーワードを順番に試し、未投稿かつ非重複の商品が見つかるまで粘り強く探索（最大10キーワード巡回）
+    # キーワードを順番に試し、未投稿かつ非重複の商品が見つかるまで粘り強く探索（最大10キーワード巡回・ページ巡回対応）
     for kw_idx, keyword in enumerate(search_queue[:10]):
-        print(f"[Attempt {kw_idx+1}/10] Searching Rakuten for keyword: '{keyword}'...")
+        search_page = random.randint(1, 15)
+        search_sort = random.choice(sort_options)
+        print(f"[Attempt {kw_idx+1}/10] Searching Rakuten for keyword: '{keyword}' (page={search_page}, sort={search_sort})...")
         params = {
             "applicationId": app_id,
             "accessKey": access_key,
             "keyword": keyword,
             "format": "json",
-            "hits": 30
+            "hits": 30,
+            "page": search_page,
+            "sort": search_sort
         }
         if affiliate_id:
             params["affiliateId"] = affiliate_id
@@ -334,10 +339,17 @@ def fetch_rakuten_item():
             response = requests.get(url, params=params, timeout=20)
             data = response.json() if response.status_code == 200 else {}
             items = data.get("Items", [])
+
+            # 指定ページが0件なら1ページ目にフォールバック
+            if not items and search_page > 1:
+                params["page"] = 1
+                resp_p1 = requests.get(url, params=params, timeout=20)
+                items = resp_p1.json().get("Items", []) if resp_p1.status_code == 200 else []
             
             # 0件の場合はキーワード単語を分解して広域検索
             if not items and len(keyword.split()) > 1:
                 params["keyword"] = keyword.split()[0]
+                params["page"] = random.randint(1, 20)
                 resp2 = requests.get(url, params=params, timeout=20)
                 items = resp2.json().get("Items", []) if resp2.status_code == 200 else []
 
@@ -386,30 +398,37 @@ def fetch_rakuten_item():
             print(f"Error fetching for keyword '{keyword}': {err}")
             continue
 
-    # 万が一上記全10キーワードでも全て投稿済みだった場合、キーワード指定なし・広域検索で未投稿品を確実に見つける
-    print("[FALLBACK] All 10 keywords exhausted. Performing broad open search to ensure continuous posting...")
-    broad_kws = ["人気", "注目", "ランキング", "便利", "新作"]
+    # 万が一上記全10キーワードでも全て投稿済みだった場合、ページを深く巡回して未投稿品を確実に見つける
+    print("[FALLBACK] All 10 keywords exhausted. Performing deep paginated broad search to ensure continuous posting...")
+    broad_kws = ["サンリオ グッズ", "サンリオ 雑貨", "サンリオ 文具", "サンリオ ポーチ", "サンリオ マスコット", "バッドばつ丸", "はぴだんぶい"]
+    random.shuffle(broad_kws)
     for b_kw in broad_kws:
-        params = {
-            "applicationId": app_id,
-            "accessKey": access_key,
-            "keyword": f"サンリオ {b_kw}",
-            "format": "json",
-            "hits": 30
-        }
-        if affiliate_id:
-            params["affiliateId"] = affiliate_id
-        try:
-            r = requests.get(url, params=params, timeout=20)
-            items = r.json().get("Items", []) if r.status_code == 200 else []
-            for item_wrapper in items:
-                item = item_wrapper.get("Item", {})
-                code = item.get("itemCode")
-                if code and code not in posted_cache:
-                    print(f"Broad search found unposted item: {item.get('itemName', '')[:25]}")
-                    return item
-        except Exception:
-            pass
+        for b_page in random.sample(range(1, 50), 5):
+            params = {
+                "applicationId": app_id,
+                "accessKey": access_key,
+                "keyword": b_kw,
+                "format": "json",
+                "hits": 30,
+                "page": b_page,
+                "sort": random.choice(sort_options)
+            }
+            if affiliate_id:
+                params["affiliateId"] = affiliate_id
+            try:
+                r = requests.get(url, params=params, timeout=20)
+                items = r.json().get("Items", []) if r.status_code == 200 else []
+                for item_wrapper in items:
+                    item = item_wrapper.get("Item", {})
+                    code = item.get("itemCode")
+                    name = item.get("itemName", "")
+                    if any(ng in name for ng in ["リサイクル券", "回収", "利用券", "チケット", "処分", "修理", "中古", "訳あり"]):
+                        continue
+                    if code and code not in posted_cache:
+                        print(f"Broad search found unposted item (kw='{b_kw}', page={b_page}): {name[:25]}")
+                        return item
+            except Exception:
+                pass
 
     raise RuntimeError("Could not find any unposted items across all keyword pools.")
 
@@ -660,14 +679,14 @@ def proofread_and_optimize_blogger_article(title, html_content):
         try:
             headers = {"Authorization": f"Bearer {github_token}", "Content-Type": "application/json"}
             payload = {
-                "model": "gpt-4o-mini",
+                "model": "openai/gpt-4o-mini",
                 "messages": [
                     {"role": "system", "content": "あなたはプロのWeb校正者兼SEO/GEOアナリストです。誤字脱字を無くし最高品質のHTML本文のみを出力します。"},
                     {"role": "user", "content": prompt}
                 ],
                 "temperature": 0.5
             }
-            resp = requests.post("https://models.inference.ai.azure.com/chat/completions", headers=headers, json=payload, timeout=30)
+            resp = requests.post("https://models.github.ai/inference/chat/completions", headers=headers, json=payload, timeout=30)
             if resp.status_code == 200:
                 res_text = resp.json()["choices"][0]["message"]["content"].strip()
                 if "```html" in res_text: res_text = res_text.split("```html", 1)[1].split("```")[0]
@@ -766,6 +785,11 @@ def post_to_blogger(title, content):
                 print(f"Navigating to Blogger posts page: {posts_url}")
                 page.goto(posts_url, wait_until="networkidle", timeout=35000)
                 time.sleep(3.0)
+
+                # ログインセッション切れの早期検知（/about や Googleログイン画面へのリダイレクト）
+                cur_url = page.url.lower()
+                if "/about" in cur_url or "accounts.google.com" in cur_url or "servicelogin" in cur_url:
+                    raise RuntimeError(f"BLOGGER_SESSION_EXPIRED: Redirected to '{page.url}'. Please refresh BLOGGER_SESSION_B64.")
 
                 # 開いているドロップダウンやオーバーレイメニューを確実に閉じる
                 page.keyboard.press("Escape")
@@ -1050,30 +1074,34 @@ def generate_room_comment_with_llm(item):
     price = item.get("itemPrice") or item.get("price") or ""
     caption = item.get("itemCaption") or item.get("catchcopy") or ""
 
-    prompt = f"""以下のギフト・プレゼント向け商品情報を基にして、楽天ROOM用の魅力的な紹介コメント（400文字以内）を生成してください。
-【商品名】: {title}
-【価格】: {price}円
-【商品説明・特徴】: {caption[:200]}
+    clean_title = title.replace("【", "").replace("】", "").replace("！", "").replace("✨", "").strip()[:60]
 
-以下の要件を厳格に遵守してください：
-1. 口調・トーン：ギフトを探しているユーザーに心からおすすめする丁寧かつ温かみのあるレビュー文とし、「これかわいい！」「これ気になってた！」「これ便利だよ！」といった安易な定型表現は絶対に使用しないでください。
-2. 内容：どんな相手（友人、パートナー、家族、自分へのご褒美など）やシチュエーション（誕生日、お返し、記念日等）に最適か具体的に添えて解説してください。
-3. 文字数：400文字以内（厳守。超えると投稿エラーになります）。
-4. 絵文字：5〜8個使用して華やかにすること。
-5. ハッシュタグ：3〜5個（「#ギフト #プレゼント #お祝い」等）含め、末尾に「#楽天市場」を必ず含めること。
-6. URLや疑似リンク、プレースホルダー（「[リンクはこちら]」など）は絶対に含めないでください。
-7. 出力は紹介コメントのテキストのみとし、前置きやMarkdownの装飾コードブロック等は一切含めないでください。
+    prompt = f"""以下の商品情報を基にして、思わず欲しくなる・目を引く「楽天ROOM用の魅力的な1〜3行の短い紹介文（キャッチコピー・煽り文）」を作成してください。
+【商品名】: {clean_title}
+【価格】: {price}円
+【特徴】: {caption[:150]}
+
+【必須ルール】
+1. 長さは改行を含めて厳格に1〜3行（60〜130文字程度）。長文やブログのコピペのような説明調は一切禁止。
+2. 読んだ瞬間に「これ欲しい！」「使ってみたい！」と直感的に思わせる魅力的なフック・感情を動かす煽りやベネフィットを入れること。
+3. 「詳細は楽天市場で」「こちらからチェック」などの案内文やURL誘導は一切入れないこと。
+4. 自然な絵文字を1〜3個使用。ハッシュタグは関連するものを2〜3個（末尾に #楽天市場 を含める）。
+5. 出力はコメント本文のみ（前置きや解説、引用符などは不要）。
 """
 
     system_message = (
-        "あなたはセンス溢れるギフト・プレゼント選びの専門インフルエンサーです。"
-        "定型文やテンプレート表現を排し、贈る相手や場面が目に浮かぶような喜ばれるオリジナルギフト紹介文を作成してください。"
+        "あなたは楽天ROOMで抜群の購買意欲をそそるカリスマインフルエンサーです。"
+        "無駄な説明を削ぎ落とし、商品の最大の魅力や使うことで得られる感動を凝縮した、"
+        "思わず欲しくなるような心惹かれる1〜3行のキャッチコピー・紹介文を作成してください。"
     )
 
     def clean_text(text):
-        return text.replace("```", "").strip()
+        cleaned = text.replace("```", "").strip().strip('"\'')
+        for ban in ["詳細は楽天市場", "楽天市場でチェック", "詳細はこちら", "こちらからチェック", "チェックしてみてください"]:
+            cleaned = cleaned.replace(ban, "")
+        return cleaned.strip()
 
-    # 1. Gemini API（最優先。thinking無効化・全parts結合で安定化）
+    # 1. Gemini API（最新対応モデル）
     gemini_key = os.environ.get("GEMINI_API_KEY")
     if gemini_key:
         models = [
@@ -1084,32 +1112,31 @@ def generate_room_comment_with_llm(item):
             "gemini-3.6-flash",
             "gemini-3.7-flash",
             "gemini-3.8-flash",
-            "gemini-3-flash-preview",
-            "gemini-3.1-pro-preview",
-            "gemini-flash-latest"
+            "gemini-2.0-flash",
+            "gemini-2.5-pro",
+            "gemini-3.1-pro"
         ]
+        user_content = system_message + chr(10) + chr(10) + prompt
         for model_name in models:
             try:
                 url = f"https://generativelanguage.googleapis.com/v1beta/models/{model_name}:generateContent?key={gemini_key}"
                 payload = {
-                    "contents": [{"parts": [{"text": f"{system_message}\n\n{prompt}"}]}],
-                    "generationConfig": {"temperature": 0.9, "maxOutputTokens": 600}
+                    "contents": [{"parts": [{"text": user_content}]}],
+                    "generationConfig": {"temperature": 0.85, "maxOutputTokens": 200}
                 }
                 if any(v in model_name for v in ["2.5", "3.", "3-"]):
                     payload["generationConfig"]["thinkingConfig"] = {"thinkingBudget": 0}
-                res = requests.post(url, json=payload, timeout=30)
+                res = requests.post(url, json=payload, timeout=20)
                 if res.status_code == 200:
                     data = res.json()
                     candidate = data.get("candidates", [{}])[0]
                     parts = candidate.get("content", {}).get("parts", [])
                     text = clean_text("".join(p.get("text", "") for p in parts if p.get("text")))
-                    if len(text) > 30:
+                    if len(text) >= 15:
                         print(f"Successfully generated ROOM comment via Gemini API ({model_name}).")
                         return text
-                    finish = candidate.get("finishReason", "UNKNOWN")
-                    print(f"Gemini ({model_name}) short/empty. finishReason={finish}, text_len={len(text)}")
                 else:
-                    print(f"Gemini API ({model_name}) returned {res.status_code}: {res.text[:150]}")
+                    print(f"Gemini API ({model_name}) returned {res.status_code}: {res.text[:100]}")
             except Exception as e:
                 print(f"Gemini API ({model_name}) error: {e}")
 
@@ -1122,21 +1149,19 @@ def generate_room_comment_with_llm(item):
                 payload = {
                     "model": model_name,
                     "messages": [{"role": "system", "content": system_message}, {"role": "user", "content": prompt}],
-                    "temperature": 0.8,
-                    "max_tokens": 600
+                    "temperature": 0.85,
+                    "max_tokens": 200
                 }
-                res = requests.post("https://api.groq.com/openai/v1/chat/completions", headers=headers, json=payload, timeout=25)
+                res = requests.post("https://api.groq.com/openai/v1/chat/completions", headers=headers, json=payload, timeout=20)
                 if res.status_code == 200:
                     text = clean_text(res.json()["choices"][0]["message"]["content"])
-                    if len(text) > 30:
+                    if len(text) >= 15:
                         print(f"Successfully generated ROOM comment via Groq API ({model_name}).")
                         return text
-                else:
-                    print(f"Groq API ({model_name}) returned {res.status_code}: {res.text[:100]}")
             except Exception as e:
                 print(f"Groq API ({model_name}) error: {e}")
 
-    # 3. OpenRouter API（有効な無料モデルを使用）
+    # 3. OpenRouter API
     openrouter_key = os.environ.get("OPENROUTER_API_KEY")
     if openrouter_key:
         for model_name in ["google/gemma-3-27b-it:free", "mistralai/mistral-nemo:free", "meta-llama/llama-3.2-3b-instruct:free"]:
@@ -1150,65 +1175,47 @@ def generate_room_comment_with_llm(item):
                 payload = {
                     "model": model_name,
                     "messages": [{"role": "system", "content": system_message}, {"role": "user", "content": prompt}],
-                    "temperature": 0.8,
-                    "max_tokens": 600
+                    "temperature": 0.85,
+                    "max_tokens": 200
                 }
-                res = requests.post("https://openrouter.ai/api/v1/chat/completions", headers=headers, json=payload, timeout=30)
+                res = requests.post("https://openrouter.ai/api/v1/chat/completions", headers=headers, json=payload, timeout=25)
                 if res.status_code == 200:
                     text = clean_text(res.json()["choices"][0]["message"]["content"])
-                    if len(text) > 30:
+                    if len(text) >= 15:
                         print(f"Successfully generated ROOM comment via OpenRouter ({model_name}).")
                         return text
-                else:
-                    print(f"OpenRouter ({model_name}) returned {res.status_code}: {res.text[:100]}")
             except Exception as e:
                 print(f"OpenRouter ({model_name}) error: {e}")
 
-    # 4. GitHub Models API（GH_TOKENがPATの場合のみ）
-    gh_token = os.environ.get("GH_TOKEN")
-    if gh_token and not gh_token.startswith("ghs_"):
-        for model_name in ["gpt-4o-mini", "gpt-4o", "Meta-Llama-3.1-8B-Instruct"]:
+    # 4. GitHub Models API
+    gh_token = os.environ.get("GH_TOKEN") or os.environ.get("GITHUB_TOKEN")
+    if gh_token:
+        for model_name in ["openai/gpt-4o-mini", "openai/gpt-4.1-mini", "openai/gpt-4o"]:
             try:
                 headers = {"Authorization": f"Bearer {gh_token}", "Content-Type": "application/json"}
                 payload = {
                     "model": model_name,
                     "messages": [{"role": "system", "content": system_message}, {"role": "user", "content": prompt}],
-                    "temperature": 0.8,
-                    "max_tokens": 600
+                    "temperature": 0.85,
+                    "max_tokens": 200
                 }
-                res = requests.post("https://models.inference.ai.azure.com/chat/completions", headers=headers, json=payload, timeout=25)
+                res = requests.post("https://models.github.ai/inference/chat/completions", headers=headers, json=payload, timeout=20)
                 if res.status_code == 200:
                     text = clean_text(res.json()["choices"][0]["message"]["content"])
-                    if len(text) > 30:
+                    if len(text) >= 15:
                         print(f"Successfully generated ROOM comment via GitHub Models API ({model_name}).")
                         return text
-                else:
-                    print(f"GitHub Models API ({model_name}) returned {res.status_code}: {res.text[:100]}")
             except Exception as e:
                 print(f"GitHub Models API ({model_name}) error: {e}")
 
-    print("WARNING: All LLM API calls failed. Generating dynamic item-aware comment.")
-    clean_title = title.replace("【", "").replace("】", "").replace("！", "").replace("✨", "")[:45]
-
-    starters = [
-        f"大切な方への贈り物や自分へのご褒美にぴったり！『{clean_title}』をピックアップ🎁",
-        f"センスの良さが光る素敵なギフト！『{clean_title}』のご紹介です✨",
-        f"お祝いやお返しに送れば喜ばれること間違いなし！『{clean_title}』をチェック🛍️",
-        f"日常に贅沢感と彩りを添えてくれる特別なおすすめアイテム『{clean_title}』💕",
-        f"失敗しないギフト選びならこれ！『{clean_title}』の魅力をチェックしてみてください👍"
+    # Fallback: APIが全滅した時でも魅力的で短いキャッチコピー（1〜3行）
+    short_hooks = [
+        "これひとつでお部屋や日常の気分が一気に上がる…！✨\n実用性もデザインも満点な注目アイテムです💫\n#おすすめ #楽天市場",
+        "持っているだけで気分が高まる可愛さと機能性🤍\n自分へのご褒美やギフトにも間違いなく喜ばれます🎁\n#お気に入り #楽天市場",
+        "日常がちょっと特別になる、大満足のクオリティ✨\n見つけたら即買いレベルの可愛さ＆使い勝手です！\n#買ってよかった #楽天市場",
+        "この佇まい、控えめに言っても最高すぎませんか…？🤍\n日々の暮らしをワンランク格上げしてくれる逸品です。\n#暮らしを楽しむ #楽天市場"
     ]
-    starter = random.choice(starters)
-
-    bodies = [
-        "デザイン性と実用性を兼ね備え、受け取った方が笑顔になる満足度の高さが魅力！😊",
-        "細部までこだわりを感じる丁寧な仕上がりで、特別な日のプレゼントに最適です✨",
-        "年代問わず喜ばれる上品なアイテム。ギフト包装して送るのにもぴったり🛍️",
-        "評価が高く自信をもっておすすめできる一品。気になる方はぜひ詳細をチェックしてみてください👍"
-    ]
-    body = random.choice(bodies)
-
-    price_info = f"（価格: {price}円）" if price else ""
-    return f"{starter}\n\n{body}\n{price_info}\n\n#ギフト #プレゼント #お祝い #楽天市場 #コレ"
+    return random.choice(short_hooks)
 
 
 def post_to_rakuten_room(item_code, comment):
