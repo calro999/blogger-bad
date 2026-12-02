@@ -542,6 +542,10 @@ Google検索・読者双方から最高品質の一次情報レビューとし�
     gemini_key = os.environ.get("GEMINI_API_KEY")
     if gemini_key:
         models = [
+            "gemini-4-hydrogen",
+            "gemini-4-neon",
+            "gemini-4-carbon",
+            "gemini-4-argon",
             "gemini-2.5-flash",
             "gemini-3.1-flash-lite",
             "gemini-3.5-flash",
@@ -1105,6 +1109,10 @@ def generate_room_comment_with_llm(item):
     gemini_key = os.environ.get("GEMINI_API_KEY")
     if gemini_key:
         models = [
+            "gemini-4-hydrogen",
+            "gemini-4-neon",
+            "gemini-4-carbon",
+            "gemini-4-argon",
             "gemini-2.5-flash",
             "gemini-3.1-flash-lite",
             "gemini-3.5-flash",
