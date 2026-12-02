@@ -3844,3 +3844,4 @@ norenkobo:10005455
 cinemacollection:10586645
 diomart:10251623
 toshindai:10000549
+ebisutyouzai:10000101
