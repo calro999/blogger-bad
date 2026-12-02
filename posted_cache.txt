@@ -3893,3 +3893,4 @@ goodsstreet:10077609
 itemstore-oosaka:10054287
 faburikkuandokyuto:10005288
 dpsign:10085165
+velkommen:10470529
