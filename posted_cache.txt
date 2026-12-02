@@ -3891,3 +3891,4 @@ knick-knack-ann:10342599
 omichi-store:10382372
 goodsstreet:10077609
 itemstore-oosaka:10054287
+faburikkuandokyuto:10005288
