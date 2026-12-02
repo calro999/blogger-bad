@@ -3890,3 +3890,4 @@ realize-store-2:10582759
 knick-knack-ann:10342599
 omichi-store:10382372
 goodsstreet:10077609
+itemstore-oosaka:10054287
