@@ -3980,3 +3980,4 @@ b-con:10000545
 chara-basket:10005507
 tvoos:10071828
 aoi-depart:10363109
+chara-basket:10002868
