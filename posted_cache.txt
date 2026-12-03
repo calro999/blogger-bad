@@ -3934,3 +3934,4 @@ realize-store:10308754
 hanamaru-shouten:10027826
 sp-rendez-vous:10015870
 sanrio:10095375
+sumaholand:10002270
