@@ -4092,3 +4092,4 @@ anitto-friends:10177686
 shoplistselect:10451538
 diomart:10179406
 keihinhanbaidottokomu:10009190
+riakei:10002455
