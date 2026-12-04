@@ -4087,3 +4087,4 @@ norenkobo:10007624
 realize-store-2:10431754
 awamori-zizake:10026502
 thank-you-mart:10012030
+omichi-store:10700189
