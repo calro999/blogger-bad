@@ -4185,3 +4185,4 @@ sewingbasket:10020228
 kawashimass:10000925
 cocomakai:10128469
 housing-reformfair:10123182
+arekore-ya:10004330
