@@ -4209,3 +4209,4 @@ shoplistselect:10549659
 aikyoku-bargain-center:10121817
 anicharaya:10319451
 goodsstreet:10107269
+cinemacollection:10569813
