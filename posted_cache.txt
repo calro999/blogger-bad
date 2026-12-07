@@ -4335,3 +4335,4 @@ nikorashop:10280587
 chara-basket:10004931
 shoplistselect:10598497
 cinemacollection:10603016
+manesus:10009605
