@@ -4360,3 +4360,4 @@ mamamedic:10049881
 maruyuu-zakka:10007542
 goodsstreet:10077787
 aoi-depart:10438092
+shoplistselect:10568783
