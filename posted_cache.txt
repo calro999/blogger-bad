@@ -4333,3 +4333,4 @@ basque:10066382
 jyugoya:10000495
 nikorashop:10280587
 chara-basket:10004931
+shoplistselect:10598497
