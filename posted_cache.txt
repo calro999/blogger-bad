@@ -4363,3 +4363,4 @@ aoi-depart:10438092
 shoplistselect:10568783
 shoplistselect:10597844
 shoplistselect:10602717
+velkommen:10521779
