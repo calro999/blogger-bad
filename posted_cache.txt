@@ -4330,3 +4330,4 @@ aoi-depart:10408757
 mitake-market:10002417
 velkommen:10500051
 basque:10066382
+jyugoya:10000495
