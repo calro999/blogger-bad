@@ -4473,3 +4473,4 @@ shoplistselect:10600998
 machida:10540277
 at-zakka:10246490
 rinzo:10038587
+classis:10003559
