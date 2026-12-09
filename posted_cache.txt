@@ -4550,3 +4550,4 @@ omichi-store:10845489
 united-shop01:10074495
 lovesweet:10066371
 pharmacie-trema:10009462
+casmin:10126062
