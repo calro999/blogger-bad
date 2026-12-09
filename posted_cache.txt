@@ -4512,3 +4512,4 @@ mm-pop:10443458
 aoi-depart:10469739
 penshiru:10228966
 shoplistselect:10600586
+ssk-1:21292445
