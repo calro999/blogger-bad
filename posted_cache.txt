@@ -4657,3 +4657,4 @@ fortuness:10079127
 amiami:13046015
 seikotsu:10004253
 shoplistselect:10609425
+juden-king:10016103
