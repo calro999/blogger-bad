@@ -4869,3 +4869,4 @@ kurashikaiteki-shop:10013688
 lovesweet:10110502
 mitake-market:10002519
 lovesweet:10100901
+connectgate:10018049
