@@ -4919,3 +4919,4 @@ aoi-depart:10453287
 itemstore-oosaka:10053193
 sbbt:10010062
 dragonstar:10008371
+velkommen:10518871
