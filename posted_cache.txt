@@ -4960,3 +4960,4 @@ kaguno1:10036440
 shoplistselect:10601000
 shoplistselect:10063582
 skgroup:10007873
+rianashop:10002143
