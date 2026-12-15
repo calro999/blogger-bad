@@ -5043,3 +5043,4 @@ aoi-depart:10452649
 matinozakka:10024355
 futontown:10006365
 sanrio:10077464
+pivot-sanyoh:10276914
