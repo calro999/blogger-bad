@@ -5118,3 +5118,4 @@ rainbow-arch:10165570
 clickworks:10231662
 lovesweet:10099422
 laughlaugh:10527816
+itemstore-oosaka:10047266
