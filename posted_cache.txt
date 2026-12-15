@@ -5069,3 +5069,4 @@ union-stores:10009397
 shoplistselect:10574986
 aoi-depart:10430867
 mm-pop:10436151
+clara-hawaii:10012559
