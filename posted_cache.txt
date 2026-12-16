@@ -5150,3 +5150,4 @@ vitabas:10223127
 ontai:10013577
 velkommen:10441068
 gmarket-japan:10296056
+shoplistselect:10620565
