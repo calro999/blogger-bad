@@ -5153,3 +5153,4 @@ gmarket-japan:10296056
 shoplistselect:10620565
 pop-mart-japan:10004628
 bontan108:10009411
+maedafuton:10017970
