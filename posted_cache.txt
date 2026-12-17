@@ -5220,3 +5220,4 @@ auc-generalsticker:10016256
 bungunomori:10044372
 b-kenkougolf:10970282
 35studio:10000146
+ga-living:10012782
