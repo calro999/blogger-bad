@@ -5228,3 +5228,4 @@ connectgate:10017838
 lovesweet:10088509
 cinemacollection:10604402
 k2craft:10006808
+rakuten24-cosmetics:10001972
