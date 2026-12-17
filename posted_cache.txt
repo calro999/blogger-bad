@@ -5275,3 +5275,4 @@ diomart:10204986
 united-shop01:10434538
 cinemacollection:10571001
 denitshop-r:10018895
+shugei-club:10026070
