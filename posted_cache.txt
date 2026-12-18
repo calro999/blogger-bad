@@ -5320,3 +5320,4 @@ auc-arrival:10007405
 aoi-depart:10392604
 aoi-depart:10473918
 shoplistselect:10600168
+cinemacollection:10339473
