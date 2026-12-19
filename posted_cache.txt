@@ -5454,3 +5454,4 @@ kross-shop:10013486
 ezaki-g:10130174
 shoplistselect:10552895
 kaigo:10339496
+kawayamasyouten:10092302
