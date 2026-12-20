@@ -5500,3 +5500,4 @@ mm-pop:10459250
 lovesweet:10124100
 pretzel:10036192
 kazariya01:10426751
+shoplistselect:10600875
