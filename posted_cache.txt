@@ -5480,3 +5480,4 @@ dagasi:10009417
 sunfellow:10024996
 mm-pop:10355071
 slife:10117347
+interior-palette:10197940
