@@ -5523,3 +5523,4 @@ excelworld:10038448
 mm-pop:10475971
 parusu:11807469
 realize-store-2:10439918
+chara-basket:10004746
