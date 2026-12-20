@@ -5515,3 +5515,4 @@ goodsstreet:10112345
 blue-horizon:10008633
 world-depo:15479696
 cinemacollection:10606344
+omichi-store:11113048
