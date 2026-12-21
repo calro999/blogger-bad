@@ -5549,3 +5549,4 @@ pippi-store:11220594
 auc-toysanta:10325493
 nikorashop:10228964
 itemstore-oosaka:10071941
+rinzo:10070336
