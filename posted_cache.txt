@@ -5641,3 +5641,4 @@ cinemacollection:10397802
 anicharaya:10320798
 aoi-depart:10345728
 shoplistselect:10560069
+shoplistselect:10605518
