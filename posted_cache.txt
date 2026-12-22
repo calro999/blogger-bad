@@ -5626,3 +5626,4 @@ interior-palette:10086571
 shoplistselect:10540599
 mamamedic:10049552
 diomart:10177309
+aoi-depart:10501292
