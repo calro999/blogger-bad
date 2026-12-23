@@ -5755,3 +5755,4 @@ fortuness:10105888
 bungunomori:10046011
 velkommen:10412472
 osaka:10412001
+shoplistselect:10167726
