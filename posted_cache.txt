@@ -5845,3 +5845,4 @@ cinemacollection:10522796
 pippi-store:11120742
 goodsstreet:10077198
 cinemacollection:10577924
+shoplistselect:10600060
