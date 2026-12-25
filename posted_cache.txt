@@ -5937,3 +5937,4 @@ auc-generalsticker:10010807
 devin:10019031
 diomart:10190584
 scope:10012702
+one-derfulshop:10065412
