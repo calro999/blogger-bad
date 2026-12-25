@@ -5930,3 +5930,4 @@ stylife:15799693
 slife:10371122
 mamamedic:10049568
 ikkyuuhinnnomiseikkyuu:10078334
+shoplistselect:10554286
