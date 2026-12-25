@@ -5915,3 +5915,4 @@ needle-shugei:10019420
 aoi-depart:10500984
 bungu-s:10033661
 pocchi-shop:10822730
+norenkobo:10005002
