@@ -5933,3 +5933,4 @@ ikkyuuhinnnomiseikkyuu:10078334
 shoplistselect:10554286
 united-shop01:10910464
 velkommen:10477760
+auc-generalsticker:10010807
