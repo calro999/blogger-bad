@@ -5932,3 +5932,4 @@ mamamedic:10049568
 ikkyuuhinnnomiseikkyuu:10078334
 shoplistselect:10554286
 united-shop01:10910464
+velkommen:10477760
