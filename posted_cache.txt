@@ -5873,3 +5873,4 @@ trg-shop:10205785
 suguruyahonpo:10338811
 ecjoy:91959934
 shoplistselect:10580624
+annivershop:10000955
