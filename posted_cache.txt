@@ -6032,3 +6032,4 @@ auc-generalsticker:10014599
 ky-kanariya:10045735
 shoplistselect:10602781
 sanrio:10098614
+aikyoku:10167307
