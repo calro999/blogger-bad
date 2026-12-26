@@ -6034,3 +6034,4 @@ shoplistselect:10602781
 sanrio:10098614
 aikyoku:10167307
 casmin:10080605
+cinemacollection:10477219
