@@ -6160,3 +6160,4 @@ mobile-land:10084288
 beautypalace:10000318
 ebisutyouzai:10000243
 pawstore:10004940
+basque:10066315
