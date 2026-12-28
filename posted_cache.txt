@@ -6177,3 +6177,4 @@ osaifuyasan:10001051
 mirakikaku:10028325
 kumiemon:10026336
 bunbougu-shibuya:10160632
+aoi-depart:10490251
