@@ -6208,3 +6208,4 @@ shoplistselect:10600063
 rianashop:10003079
 norenkobo:10006456
 stellarshop:10389002
+sumaholand:10001568
