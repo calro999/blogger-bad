@@ -6271,3 +6271,4 @@ moccasin:10377819
 shoplistselect:10598372
 realize-store-2:10496195
 kanfudo:10000477
+aoi-depart:10467073
