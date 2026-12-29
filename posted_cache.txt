@@ -6270,3 +6270,4 @@ vision-stores:10090952
 moccasin:10377819
 shoplistselect:10598372
 realize-store-2:10496195
+kanfudo:10000477
