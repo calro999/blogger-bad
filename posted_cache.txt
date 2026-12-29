@@ -6238,3 +6238,4 @@ ikkyuuhinnnomiseikkyuu:10078466
 bells-shop:10000264
 united-shop01:11015873
 starvations:10049444
+netten-sanki:10009669
