@@ -6330,3 +6330,4 @@ b-con:10000186
 zinzyukudou:10036887
 zinzyukudou:10034740
 aoi-depart:10460970
+chara-basket:10004761
