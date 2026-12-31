@@ -6443,3 +6443,4 @@ kanfudo:10000128
 shoplistselect:10554278
 jewelplus:10003576
 shoplistselect:10586296
+delta23:10038763
