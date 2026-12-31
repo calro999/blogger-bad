@@ -6399,3 +6399,4 @@ kami-bungu:10050563
 azushopping:10035328
 hemukichi:10010064
 aoi-depart:10438088
+zinzyukudou:10035607
