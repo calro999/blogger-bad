@@ -6439,3 +6439,4 @@ aoi-depart:10460668
 hiraiart-gallery:10001407
 realize-store-2:10439922
 aoi-depart:10470462
+kanfudo:10000128
