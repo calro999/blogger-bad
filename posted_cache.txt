@@ -6397,3 +6397,4 @@ aoi-depart:10430877
 auc-generalsticker:10011642
 kami-bungu:10050563
 azushopping:10035328
+hemukichi:10010064
