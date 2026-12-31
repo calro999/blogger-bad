@@ -6450,3 +6450,4 @@ realize-store-2:10651512
 scintitur:10502302
 3branch:10000696
 biccamera:15670049
+kazamidori:10025138
