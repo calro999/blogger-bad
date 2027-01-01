@@ -6534,3 +6534,4 @@ shoplistselect:10539795
 guruguru-ds:13499515
 bungunomori:10051830
 sunlogiwedeln:10000060
+aoi-depart:10328612
