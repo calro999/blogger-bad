@@ -6493,3 +6493,4 @@ badasai:10006621
 realize-store:10781742
 aoi-depart:10488231
 interior-palette:10210082
+itemstore-oosaka:10106435
