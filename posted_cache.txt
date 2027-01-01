@@ -6483,3 +6483,4 @@ wonder-depo:11007210
 aoi-depart:10387144
 faburikkuandokyuto:10005492
 shoplistselect:10499777
+auc-generalsticker:10014746
