@@ -6509,3 +6509,4 @@ pasokon:10001598
 cinemacollection:10401201
 f414018-arita:10002924
 sumaholand:10001567
+collecolle-teddy:10015982
