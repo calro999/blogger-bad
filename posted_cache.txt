@@ -6482,3 +6482,4 @@ e-syugei:10035290
 wonder-depo:11007210
 aoi-depart:10387144
 faburikkuandokyuto:10005492
+shoplistselect:10499777
