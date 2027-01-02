@@ -6579,3 +6579,4 @@ rainbow-arch:10163600
 shoplistselect:10597795
 one-derfulshop:10059582
 shoplistselect:10579106
+osaka:10425137
