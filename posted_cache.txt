@@ -6582,3 +6582,4 @@ shoplistselect:10579106
 osaka:10425137
 riakei:10000411
 velkommen:10526773
+cinemacollection:10533401
