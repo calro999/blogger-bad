@@ -6541,3 +6541,4 @@ bungunomori:10049227
 stellaseed:10000221
 okashashop:10764724
 saino:10100131
+35studio:10000025
